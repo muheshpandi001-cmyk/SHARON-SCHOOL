@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Sharon Matriculation Higher Secondary School</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style System with Full Static Fallbacks -->
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0B132B 0%, #1C2541 50%, #0F172A 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(28, 37, 65, 0.9);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gold-accent);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            padding: 45px 35px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--gold-accent);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            color: var(--gold-glow);
+            margin-bottom: 5px;
+        }
+
+        .login-subtitle {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .credentials-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px dashed var(--gold-accent);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            color: var(--gold-glow);
+            text-align: left;
+        }
+
+        .credentials-box i {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <img src="static/images/logo.jpg" alt="School Crest" class="login-logo">
+        <h2 class="login-title">CAPTAIN PORTAL</h2>
+        <p class="login-subtitle">Sharon Matriculation Higher Secondary School</p>
+
+        <form id="adminLoginForm" autocomplete="off">
+            <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                <label for="username"><i class="fa-solid fa-user-shield"></i> Captain Username</label>
+                <input type="text" id="username" class="form-control" placeholder="Enter Captain username" required value="" autocomplete="off">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 30px; text-align: left;">
+                <label for="password"><i class="fa-solid fa-key"></i> Captain Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter Captain password" required value="" autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn-rugged btn-captain-fire-sparkle" style="width: 100%; padding: 15px; font-size: 1.05rem;">
+                <i class="fa-solid fa-fire-flame-curved" style="color: #FFD700; margin-right: 6px;"></i> SECURE CAPTAIN LOGIN
+            </button>
+        </form>
+
+        <div style="margin-top: 25px; display: flex; flex-direction: column; gap: 12px;">
+            <a href="index.html" class="btn-rugged btn-rugged-emerald" style="width: 100%; padding: 12px 20px; font-weight: 700; text-decoration: none; text-align: center; display: block;">
+                <i class="fa-solid fa-house"></i> Return to Home Page
+            </a>
+            <a href="index.html" style="color: #94A3B8; font-size: 0.85rem; text-decoration: underline;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Main School Website
+            </a>
+        </div>
+    </div>
+
+    <!-- 3D RUGGED CAPTAIN WELCOME OVERLAY SCREEN -->
+    <div id="captainWelcomeOverlay" class="captain-welcome-overlay">
+        <div class="captain-welcome-card">
+            <!-- School Crest Logo with Pulsing Gold Aura -->
+            <div class="captain-logo-ring">
+                <img src="static/images/logo.jpg" alt="Sharon School Crest Logo" class="captain-logo-img">
+            </div>
+
+            <div class="captain-access-tag">
+                <i class="fa-solid fa-shield-halved" style="color: #FFD700;"></i> SECURE ACCESS GRANTED
+            </div>
+
+            <h1 class="captain-welcome-title">WELCOME MR. SAMPATH</h1>
+            <div class="captain-slogan-text">✨ THE CAPTAIN OF SHARON ✨</div>
+            <p class="captain-inst-sub">Sharon Matriculation Higher Secondary School • Vilathikulam</p>
+
+            <!-- 3D Gold & Dark Blue Rugged Progress Bar -->
+            <div class="captain-progress-container">
+                <div class="captain-progress-bar-outer">
+                    <div class="captain-progress-cap captain-cap-left"></div>
+                    <div class="captain-progress-track">
+                        <div id="captainProgressFill" class="captain-progress-fill"></div>
+                    </div>
+                    <div class="captain-progress-cap captain-cap-right"></div>
+                </div>
+                <div class="captain-loading-status-row">
+                    <span id="captainLoadingStatusText" class="captain-status-text">INITIALIZING CAPTAIN COMMAND PORTAL...</span>
+                    <span id="captainLoadingPercentText" class="captain-percent-text">1%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="static/js/main.js"></script>
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (username.toUpperCase() === 'SAMPATH' && password === 'sharon123') {
+                sessionStorage.setItem('admin_logged_in', 'true');
+                sessionStorage.setItem('admin_username', 'SAMPATH');
+                
+                // Notify Flask API in background
+                fetch('http://127.0.0.1:5000/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ username, password })
+                }).catch(() => {});
+
+                // TRIGGER 3D RUGGED CAPTAIN WELCOME SCREEN
+                const overlay = document.getElementById('captainWelcomeOverlay');
+                const fillBar = document.getElementById('captainProgressFill');
+                const percentText = document.getElementById('captainLoadingPercentText');
+                const statusText = document.getElementById('captainLoadingStatusText');
+
+                if (overlay) {
+                    overlay.classList.add('active');
+                    let progress = 0;
+                    const startTime = Date.now();
+                    const duration = 3500; // 3.5 seconds welcome screen duration
+
+                    const statusMessages = [
+                        'AUTHENTICATING CAPTAIN CREDENTIALS...',
+                        'INITIALIZING CAPTAIN COMMAND PORTAL...',
+                        'LOADING SCHOOL MANAGEMENT MODULES...',
+                        'WELCOME CAPTAIN SAMPATH!'
+                    ];
+
+                    const interval = setInterval(() => {
+                        const elapsed = Date.now() - startTime;
+                        progress = Math.min(Math.floor((elapsed / duration) * 100), 100);
+                        
+                        if (fillBar) fillBar.style.width = progress + '%';
+                        if (percentText) percentText.innerText = progress + '%';
+
+                        if (progress < 25) {
+                            if (statusText) statusText.innerText = statusMessages[0];
+                        } else if (progress < 60) {
+                            if (statusText) statusText.innerText = statusMessages[1];
+                        } else if (progress < 90) {
+                            if (statusText) statusText.innerText = statusMessages[2];
+                        } else {
+                            if (statusText) statusText.innerText = statusMessages[3];
+                        }
+
+                        if (progress >= 100) {
+                            clearInterval(interval);
+                            setTimeout(() => {
+                                window.location.href = 'admin.html';
+                            }, 300);
+                        }
+                    }, 30);
+                } else {
+                    window.location.href = 'admin.html';
+                }
+            } else {
+                if (typeof showToast === 'function') {
+                    showToast('Invalid Username or Password.', 'error');
+                } else {
+                    alert('Invalid Username or Password.');
+                }
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Secure Admin Login';
+            }
+        });
+    </script>
+</body>
+</html>
